@@ -1,0 +1,330 @@
+@import "tailwindcss";
+
+:root {
+  --app-bg:
+    radial-gradient(circle at top left, rgba(111, 166, 122, 0.16), transparent 24%),
+    radial-gradient(circle at top right, rgba(211, 169, 111, 0.1), transparent 18%),
+    linear-gradient(180deg, #101915 0%, #0c1411 100%);
+  --app-text: #ecf3ee;
+  --app-text-soft: #c7d6cc;
+  --app-text-muted: #8a9d91;
+  --app-surface: rgba(22, 35, 29, 0.97);
+  --app-surface-strong: rgba(16, 25, 21, 0.985);
+  --app-surface-soft: rgba(236, 243, 238, 0.05);
+  --app-border: rgba(160, 189, 168, 0.14);
+  --app-border-strong: rgba(176, 205, 184, 0.22);
+  --app-sidebar:
+    radial-gradient(circle at top, rgba(111, 166, 122, 0.14), transparent 28%),
+    linear-gradient(180deg, #16231d 0%, #101915 100%);
+  --app-header: rgba(16, 25, 21, 0.9);
+  --app-input-bg: rgba(29, 45, 38, 0.98);
+  --app-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
+  --app-accent: #4f7f5c;
+  --app-accent-strong: #6fa67a;
+  --app-accent-soft: rgba(111, 166, 122, 0.2);
+  --app-accent-border: rgba(111, 166, 122, 0.3);
+  --app-accent-text: #ecf7ef;
+  --app-gold: #d3a96f;
+  --app-gold-soft: rgba(211, 169, 111, 0.16);
+  --app-danger: #a45045;
+  --app-danger-soft: rgba(164, 80, 69, 0.14);
+}
+
+html[data-theme="dark"] {
+  --app-bg:
+    radial-gradient(circle at top left, rgba(111, 166, 122, 0.16), transparent 24%),
+    radial-gradient(circle at top right, rgba(211, 169, 111, 0.1), transparent 18%),
+    linear-gradient(180deg, #101915 0%, #0c1411 100%);
+  --app-text: #ecf3ee;
+  --app-text-soft: #c7d6cc;
+  --app-text-muted: #8a9d91;
+  --app-surface: rgba(22, 35, 29, 0.97);
+  --app-surface-strong: rgba(16, 25, 21, 0.985);
+  --app-surface-soft: rgba(236, 243, 238, 0.05);
+  --app-border: rgba(160, 189, 168, 0.14);
+  --app-border-strong: rgba(176, 205, 184, 0.22);
+  --app-sidebar:
+    radial-gradient(circle at top, rgba(111, 166, 122, 0.14), transparent 28%),
+    linear-gradient(180deg, #16231d 0%, #101915 100%);
+  --app-header: rgba(16, 25, 21, 0.9);
+  --app-input-bg: rgba(29, 45, 38, 0.98);
+  --app-shadow: 0 22px 48px rgba(0, 0, 0, 0.34);
+  --app-accent: #4f7f5c;
+  --app-accent-strong: #6fa67a;
+  --app-accent-soft: rgba(111, 166, 122, 0.2);
+  --app-accent-border: rgba(111, 166, 122, 0.3);
+  --app-accent-text: #ecf7ef;
+  --app-gold: #d3a96f;
+  --app-gold-soft: rgba(211, 169, 111, 0.16);
+  --app-danger: #a45045;
+  --app-danger-soft: rgba(164, 80, 69, 0.14);
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  @apply antialiased;
+  color: var(--app-text);
+  background: var(--app-bg);
+  font-family: "Source Sans 3", "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148,163,184,0.45) transparent;
+}
+
+.app-shell {
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+
+.app-sidebar {
+  background: var(--app-sidebar);
+  border-color: var(--app-border-strong);
+  color: #e8edf2;
+  box-shadow: 18px 0 40px rgba(0, 0, 0, 0.34);
+}
+
+.app-header {
+  background: var(--app-header);
+  border-color: color-mix(in srgb, var(--app-border) 60%, transparent);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.03), 0 14px 28px rgba(0, 0, 0, 0.22);
+}
+
+.app-panel,
+.card-premium,
+.table-premium {
+  border-color: var(--app-border-strong);
+  background:
+    linear-gradient(180deg, rgba(28, 34, 33, 0.985), rgba(22, 27, 26, 0.985));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.04),
+    var(--app-shadow);
+}
+
+.app-panel-strong {
+  border-color: var(--app-border-strong);
+  background:
+    linear-gradient(180deg, rgba(22, 27, 26, 0.99), rgba(17, 21, 20, 0.99));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.04),
+    var(--app-shadow);
+}
+
+.app-panel-soft {
+  border: 1px solid var(--app-border);
+  background: var(--app-surface-soft);
+}
+
+.app-grid-backdrop {
+  position: relative;
+}
+
+.app-grid-backdrop::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(72, 92, 64, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(72, 92, 64, 0.018) 1px, transparent 1px);
+  background-size: 100% 28px, 28px 100%;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.14), transparent 80%);
+  opacity: 0.34;
+}
+
+.app-text-primary {
+  color: var(--app-text);
+}
+
+.app-text-secondary {
+  color: var(--app-text-soft);
+}
+
+.app-text-muted {
+  color: var(--app-text-muted);
+}
+
+.app-input,
+.app-select,
+.app-textarea {
+  border-color: var(--app-border);
+  background: var(--app-input-bg);
+  color: var(--app-text);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.18),
+    0 1px 0 rgba(255,255,255,0.03);
+}
+
+.app-input:focus,
+.app-select:focus,
+.app-textarea:focus {
+  box-shadow:
+    0 0 0 3px rgba(47, 107, 61, 0.12),
+    inset 0 1px 2px rgba(15, 23, 42, 0.025);
+}
+
+.app-input::placeholder,
+.app-textarea::placeholder {
+  color: var(--app-text-muted);
+}
+
+.app-select option {
+  color: #e5e7eb;
+  background: #1f2937;
+}
+
+.app-theme-toggle {
+  border: 1px solid var(--app-border);
+  background: linear-gradient(180deg, rgba(35,42,40,0.98), rgba(26,31,30,0.98));
+  color: var(--app-text-soft);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.card-premium {
+  @apply rounded-2xl border backdrop-blur-md;
+  border-radius: 1.45rem;
+}
+
+.card-metric-premium {
+  @apply rounded-2xl border p-6 backdrop-blur-md;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.04),
+    var(--app-shadow);
+}
+
+.metric-emerald {
+  border-color: rgba(107, 137, 99, 0.34);
+  background:
+    radial-gradient(circle at top left, rgba(58, 97, 62, 0.24), transparent 38%),
+    linear-gradient(180deg, rgba(27,34,29,0.99), rgba(20,25,22,0.99));
+}
+
+.metric-cyan {
+  border-color: rgba(101, 112, 102, 0.28);
+  background:
+    radial-gradient(circle at top left, rgba(63, 83, 69, 0.22), transparent 38%),
+    linear-gradient(180deg, rgba(28,33,32,0.99), rgba(21,25,24,0.99));
+}
+
+.metric-amber {
+  border-color: rgba(197, 154, 68, 0.34);
+  background:
+    radial-gradient(circle at top left, rgba(168,129,58,0.18), transparent 34%),
+    linear-gradient(180deg, rgba(37,31,20,0.99), rgba(27,22,16,0.99));
+}
+
+.metric-violet {
+  border-color: rgba(126, 103, 80, 0.28);
+  background:
+    radial-gradient(circle at top left, rgba(102,79,59,0.18), transparent 38%),
+    linear-gradient(180deg, rgba(31,29,25,0.99), rgba(22,21,18,0.99));
+}
+
+.table-premium {
+  @apply overflow-hidden rounded-[1rem] border backdrop-blur-md;
+}
+
+.table-premium table thead {
+  background: linear-gradient(180deg, rgba(36,43,41,0.98), rgba(28,34,33,0.98));
+  color: #a5afa5;
+}
+
+.table-premium table tbody tr {
+  border-top: 1px solid color-mix(in srgb, var(--app-border) 35%, transparent);
+}
+
+.table-premium table tbody tr:hover {
+  background: color-mix(in srgb, var(--app-surface-soft) 90%, transparent);
+}
+
+.btn {
+  @apply rounded-xl px-3 py-2 transition;
+  border: 1px solid var(--app-border);
+  background: linear-gradient(180deg, rgba(35,42,40,0.98), rgba(26,31,30,0.98));
+  color: var(--app-text-soft);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.page-section-title {
+  color: var(--app-text);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.page-section-copy {
+  color: var(--app-text-muted);
+  font-size: 0.92rem;
+}
+
+main .border-white\/8,
+main .border-white\/10,
+html[data-theme="dark"] .border-white\/8,
+html[data-theme="dark"] .border-white\/10 {
+  border-color: var(--app-border);
+}
+
+main .bg-white\/\[0\.03\],
+main .bg-white\/\[0\.02\],
+main .bg-white\/5,
+main .bg-white\/6,
+main .bg-white\/7,
+main .bg-white\/10,
+html[data-theme="dark"] .bg-white\/\[0\.03\],
+html[data-theme="dark"] .bg-white\/\[0\.02\],
+html[data-theme="dark"] .bg-white\/5 {
+  background: var(--app-surface-soft);
+}
+
+main .text-white,
+main .text-slate-200,
+html[data-theme="dark"] .text-white {
+  color: var(--app-text);
+}
+
+main .text-slate-300,
+html[data-theme="dark"] .text-slate-300,
+html[data-theme="dark"] .text-slate-200 {
+  color: var(--app-text-soft);
+}
+
+main .text-slate-400,
+main .text-slate-500,
+html[data-theme="dark"] .text-slate-400,
+html[data-theme="dark"] .text-slate-500 {
+  color: var(--app-text-muted);
+}
+
+html[data-theme="dark"] .bg-\[\#06111d\],
+html[data-theme="dark"] .bg-\[\#071526\]\/95,
+html[data-theme="dark"] .bg-\[\#071526\]\/88,
+html[data-theme="dark"] .bg-\[\#071526\],
+main .bg-\[\#06111d\],
+main .bg-\[\#071526\]\/95,
+main .bg-\[\#071526\]\/88,
+main .bg-\[\#071526\] {
+  background: var(--app-surface-strong);
+}
+
+main .bg-white,
+main .bg-slate-100,
+main .bg-slate-50,
+main .bg-\[\#ffffff\] {
+  background: var(--app-surface);
+}
+
+main .ring-slate-200,
+main .border-slate-200,
+main .border-slate-100 {
+  border-color: var(--app-border);
+}
+
+main .text-slate-900,
+main .text-slate-800,
+main .text-slate-700 {
+  color: var(--app-text);
+}
